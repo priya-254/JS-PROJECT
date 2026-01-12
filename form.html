@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>form validation</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li><a href="index.html">Image gallery</a></li>
+          <li><a href="to-do.html">To-Do App</a></li>
+          <li><a href="form.html">Form Validation</a></li>
+          <li><a href="accordion.html">Accordion</a></li>
+          <li><a href="colorPicker.html">Color Picker</a></li>
+          <li><a href="slider.html">Slider</a></li>
+        </ul>
+      </nav>
+    </header>
+    <form>
+      <div class="group">
+        <label for="name">Name</label>
+        <input
+          type="text"
+          name="name"
+          id="name"
+          placeholder="Enter Your Name"
+        />
+        <div class="nameError"></div>
+      </div>
+
+      <div class="group">
+        <label for="email">Email</label>
+        <input
+          type="email"
+          name="email"
+          id="email"
+          placeholder="Enter Your Email I'd"
+        />
+        <div class="emailError"></div>
+      </div>
+
+      <div class="group">
+        <label for="contact">Contact</label>
+        <input
+          type="tel"
+          name="contact"
+          id="contact"
+          placeholder="Enter Your Contact Number"
+        />
+        <div class="contactError"></div>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+    <script src="js/app.js"></script>
+  </body>
+</html>

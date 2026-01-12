@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Color Palettes</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li><a href="index.html">Image gallery</a></li>
+          <li><a href="to-do.html">To-Do App</a></li>
+          <li><a href="form.html">Form Validation</a></li>
+          <li><a href="accordion.html">Accordion</a></li>
+          <li><a href="colorPicker.html">Color Picker</a></li>
+          <li><a href="slider.html">Slider</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="main"></div>
+    <div class="overlay"></div>
+
+    <script>
+      var main = document.querySelector(".main");
+      var overlay = document.querySelector(".overlay");
+
+      var message = [
+        "Copied",
+        "Good job",
+        "Well Done",
+        "Nice",
+        "Great",
+        "Awesome",
+        "Perfect",
+        "Superb",
+        "Excellent",
+        "Fantastic",
+        "Brilliant",
+        "Amazing",
+        "Incredible",
+        "Outstanding",
+        "remarkable",
+        "Exceptional",
+        "Impressive",
+        "Marvelous",
+        "Stunning",
+      ];
+
+      for (var i = 0; i <= 20; i++) {
+        var box = document.createElement("div");
+        box.classList.add("box");
+        var r = parseInt(Math.random() * 256)
+          .toString(16)
+          .padStart(2, "0");
+        var g = parseInt(Math.random() * 256)
+          .toString(16)
+          .padStart(2, "0");
+        var b = parseInt(Math.random() * 256)
+          .toString(16)
+          .padStart(2, "0");
+
+        var code = "#" + r + g + b;
+        box.style.backgroundColor = code;
+
+        box.innerText = code;
+
+        main.appendChild(box);
+
+        box.addEventListener("click", function (event) {
+          overlay.style.transform = "scale(1)";
+          overlay.style.backgroundColor = event.target.style.backgroundColor;
+
+          overlay.innerText =
+            message[Math.floor(Math.random() * message.length)];
+
+          setTimeout(function () {
+            overlay.style.transform = "scale(0)";
+          }, 1000);
+        });
+      }
+    </script>
+  </body>
+</html>

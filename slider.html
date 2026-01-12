@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>JavaScript Event</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+      integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <ul>
+          <li><a href="index.html">Image gallery</a></li>
+          <li><a href="to-do.html">To-Do App</a></li>
+          <li><a href="form.html">Form Validation</a></li>
+          <li><a href="accordion.html">Accordion</a></li>
+          <li><a href="colorPicker.html">Color Picker</a></li>
+          <li><a href="slider.html">Slider</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="container">
+      <div class="items">
+        <img src="images/AdobeStock_432028564_Preview.jpeg" alt="" />
+      </div>
+
+      <div class="items">
+        <img src="images/AdobeStock_540085480_Preview.jpeg" alt="" />
+      </div>
+
+      <div class="items">
+        <img src="images/AdobeStock_678515518_Preview.jpeg" alt="" />
+      </div>
+
+      <div class="items">
+        <img src="images/AdobeStock_697642775_Preview.jpeg" alt="" />
+      </div>
+
+      <div class="items">
+        <img src="images/AdobeStock_723149335_Preview.jpeg" alt="" />
+      </div>
+      <div class="items">
+        <img src="images/AdobeStock_741719394_Preview.jpeg" alt="" />
+      </div>
+      <div class="items">
+        <img src="images/AdobeStock_744721797_Preview.jpeg" alt="" />
+      </div>
+      <div class="items">
+        <img src="images/AdobeStock_760240558_Preview.jpeg" alt="" />
+      </div>
+      <div class="items">
+        <img src="images/AdobeStock_977484995_Preview.jpeg" alt="" />
+      </div>
+    </div>
+
+    <div class="btns">
+      <i class="fa-solid fa-angle-left"></i>
+      <i class="fa-solid fa-angle-right"></i>
+    </div>
+
+    <script>
+      var btn = document.querySelectorAll(".btns i");
+      var item = document.querySelectorAll(".items");
+      var count = 0;
+
+      btn[1].addEventListener("click", function () {
+        if (item.length - 4 < count) return;
+        count++;
+        for (data of item) {
+          data.style.transform = `translateX(-${count * 100}%)`;
+        }
+      });
+
+      btn[0].addEventListener("click", function () {
+        if (count == 0) return;
+        count--;
+        for (data of item) {
+          data.style.transform = `translateX(-${count * 200}%)`;
+        }
+      });
+    </script>
+  </body>
+</html>

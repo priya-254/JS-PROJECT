@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page</title>
+    <link rel="stylesheet" href="css/style.css">
+
+  </head>
+  <body>
+   
+    <header>
+      <nav>
+        <ul>
+          <li><a href="index.html">Image gallery</a></li>
+          <li><a href="to-do.html">To-Do App</a></li>
+          <li><a href="form.html">Form Validation</a></li>
+          <li><a href="accordion.html">Accordion</a></li>
+          <li><a href="colorPicker.html">Color Picker</a></li>
+          <li><a href="slider.html">Slider</a></li>
+        </ul>
+      </nav>
+      
+    </header>
+
+    <section>
+      <div class="parent">
+        <div class="Images">
+            <img src="images/download.jpg" alt="">
+            <img src="images/download (1).jpg" alt="">
+            <img src="images/download (2).jpg" alt="">
+            <img src="images/download (3).jpg" alt="">
+            <img src="images/download (4).jpg" alt="">
+            
+        </div>
+        <div id="thumbnail">
+            <img src="images/download.jpg" width="100%" height="100%" alt="">
+        </div>
+
+
+    </div>
+    </section>
+
+    
+   
+    <script>
+      var thumbnail = document.querySelector("#thumbnail img");
+        var images = document.querySelectorAll(".Images img");
+
+
+        for (image of images) {
+            console.log(image)
+            image.addEventListener(
+                "click",
+                function (event) {
+                    thumbnail.src = event.target.src
+                }
+            )
+
+        }
+    </script>
+
+  </body>
+</html>
